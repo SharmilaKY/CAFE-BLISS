@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Café Bliss</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .checkout {
+            padding: 30px;
+            text-align: center;
+        }
+
+        #checkout-items {
+            margin: 20px auto;
+            max-width: 400px;
+            text-align: left;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+
+        #checkout-items p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        #total-price {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        #place-order {
+            padding: 10px 20px;
+            background: #6f4e37;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #place-order:hover {
+            background: #5a3f2c;
+        }
+
+        #order-message {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img src="https://images.pexels.com/photos/18548525/pexels-photo-18548525.jpeg" alt="Café Bliss Logo"
+            class="logo">
+        <h1>Café Bliss</h1>
+        <p class="motto">Brewing Happiness, One Cup at a Time.</p>
+        <nav>
+            <a href="index.html">Home</a>
+
+            <a href="menu.html">Menu</a>
+            <a href="contact.html">Contact</a>
+            <a href="gallery.html">Our Gallery</a>
+            <a href="about.html">About</a>
+            <a href="cart.html">Cart 🛒 <span id="cart-count">0</span></a>
+            <a href="checkout.html" class="active">Checkout</a>
+
+        </nav>
+    </header>
+
+    <section class="checkout">
+        <h2>Checkout</h2>
+        <div id="checkout-items"></div>
+        <p id="total-price"></p>
+        <button id="place-order">Place Order ✅</button>
+        <p id="order-message" style="display:none;"></p>
+    </section>
+    <section class="cafe-features" aria-label="Café Features">
+        <h2 style="text-align:center; font-size:28px; margin-bottom:40px;">Why You'll Love Café Bliss</h2>
+        <div class="feature-grid">
+            <div class="feature-card" tabindex="0">
+                <i class="fas fa-wifi"></i>
+                <h3>Free Wi-Fi</h3>
+                <p>Stay connected while enjoying your favorite coffee.</p>
+            </div>
+            <div class="feature-card" tabindex="0">
+                <i class="fas fa-couch"></i>
+                <h3>Cozy Ambience</h3>
+                <p>Comfortable seating and relaxing atmosphere for all guests.</p>
+            </div>
+            <div class="feature-card" tabindex="0">
+                <i class="fas fa-bread-slice"></i>
+                <h3>Fresh Pastries</h3>
+                <p>Daily baked goods made fresh for you.</p>
+            </div>
+            <div class="feature-card" tabindex="0">
+                <i class="fas fa-wheelchair"></i>
+                <h3>Accessible</h3>
+                <p>Wheelchair friendly and inclusive space for everyone.</p>
+            </div>
+            <div class="feature-card" tabindex="0">
+                <i class="fas fa-mug-hot"></i>
+                <h3>Quality Coffee</h3>
+                <p>Premium beans brewed to perfection for every cup.</p>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin: 0 20px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #fff8f0, #ffe8d6);
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: transform 0.4s, box-shadow 0.4s;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-card i {
+            font-size: 36px;
+            color: #c78b5f;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #6f4e37;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            .feature-card i {
+                font-size: 30px;
+            }
+
+            .feature-card h3 {
+                font-size: 18px;
+            }
+
+            .feature-card p {
+                font-size: 13px;
+            }
+        }
+    </style>
+
+    <footer>
+        <p>© 2025 Café Bliss | Made with ❤️</p>
+    </footer>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const checkoutItems = document.getElementById("checkout-items");
+        const totalPriceEl = document.getElementById("total-price");
+        const orderMessage = document.getElementById("order-message");
+        const cartCount = document.getElementById("cart-count");
+
+        function displayCheckout() {
+            checkoutItems.innerHTML = "";
+            let total = 0;
+            if (cart.length === 0) {
+                checkoutItems.innerHTML = "<p>Your cart is empty 🛒</p>";
+                totalPriceEl.textContent = "";
+                return;
+            }
+            cart.forEach(item => {
+                checkoutItems.innerHTML += `<p>${item.item} - ₹${item.price}</p>`;
+                total += item.price;
+            });
+            totalPriceEl.textContent = "Total: ₹" + total;
+            cartCount.textContent = cart.length;
+        }
+
+        displayCheckout();
+
+        document.getElementById("place-order").addEventListener("click", () => {
+            if (cart.length === 0) {
+                orderMessage.style.display = "block";
+                orderMessage.style.color = "red";
+                orderMessage.textContent = "⚠️ Your cart is empty!";
+                return;
+            }
+
+            // Clear cart
+            localStorage.removeItem("cart");
+            cart = [];
+            checkoutItems.innerHTML = '';
+            totalPriceEl.textContent = '';
+            cartCount.textContent = 0;
+
+            // Start order flow
+            orderMessage.style.display = "block";
+            orderMessage.style.color = "#c78b5f";
+            orderMessage.textContent = "✅ Order Placed!";
+
+            setTimeout(() => {
+                orderMessage.textContent = "☕ Your order is being prepared!";
+            }, 3000);
+
+            setTimeout(() => {
+                orderMessage.textContent = "🚚 Your order is on the way!";
+            }, 8000);
+
+            setTimeout(() => {
+                orderMessage.style.color = "green";
+                orderMessage.textContent = "🎉 Order Delivered! Enjoy your coffee!";
+            }, 13000);
+        });
+    </script>
+
+
+</body>
+
+</html>

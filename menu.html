@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Café Bliss</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <img src="https://images.pexels.com/photos/18548525/pexels-photo-18548525.jpeg" alt="Café Bliss Logo"
+            class="logo">
+        <h1>Café Bliss</h1>
+        <p class="motto">Brewing Happiness, One Cup at a Time.</p>
+        <nav>
+            <a href="index.html">Home</a>
+
+            <a href="menu.html" class="active">Menu</a>
+            <a href="contact.html">Contact</a>
+            <a href="gallery.html">Our Gallery</a>
+            <a href="about.html">About</a>
+            <a href="cart.html">Cart 🛒 <span id="cart-count">0</span></a>
+            <a href="checkout.html">Checkout</a>
+
+        </nav>
+    </header>
+
+    <section class="menu">
+
+        <!-- Coffee Section -->
+        <h2>☕ Coffee-Based Drinks</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <h4>Espresso</h4>
+                <img src="https://www.arakucoffee.com/cdn/shop/files/methode-preparation-espresso.jpg?v=1692888003&width=640"
+                    alt="Espresso">
+                <p>Rich, strong shot of espresso.</p>
+                <p class="weight">30ml</p>
+                <p class="price">Small: ₹80 | Medium: ₹100 | Large: ₹120</p>
+                <button onclick="addToCart('Espresso (Small)', 80)">Add Small</button>
+                <button onclick="addToCart('Espresso (Medium)', 100)">Add Medium</button>
+                <button onclick="addToCart('Espresso (Large)', 120)">Add Large</button>
+            </div>
+
+            <div class="menu-card">
+                <h4>Doppio</h4>
+                <img src="https://images.pexels.com/photos/12065520/pexels-photo-12065520.jpeg" alt="Doppio">
+                <p>Double shot of espresso.</p>
+                <p class="weight">60ml</p>
+                <p class="price">Small: ₹100 | Medium: ₹120 | Large: ₹140</p>
+                <button onclick="addToCart('Doppio (Small)', 100)">Add Small</button>
+                <button onclick="addToCart('Doppio (Medium)', 120)">Add Medium</button>
+                <button onclick="addToCart('Doppio (Large)', 140)">Add Large</button>
+            </div>
+
+            <div class="menu-card">
+                <h4>Americano</h4>
+                <img src="https://images.pexels.com/photos/33975489/pexels-photo-33975489.jpeg" alt="Americano">
+                <p>Espresso with hot water, mild black coffee.</p>
+                <p class="weight">200ml</p>
+                <p class="price">Small: ₹95 | Medium: ₹115 | Large: ₹135</p>
+                <button onclick="addToCart('Americano (Small)', 95)">Add Small</button>
+                <button onclick="addToCart('Americano (Medium)', 115)">Add Medium</button>
+                <button onclick="addToCart('Americano (Large)', 135)">Add Large</button>
+            </div>
+
+            <div class="menu-card">
+                <h4>Ristretto</h4>
+                <img src="https://www.javapresse.com/cdn/shop/articles/Ristretto.jpg?v=1621341019&width=780"
+                    alt="Ristretto">
+                <p>Espresso with less water, more concentrated.</p>
+                <p class="weight">25ml</p>
+                <p class="price">Small: ₹90 | Medium: ₹110 | Large: ₹130</p>
+                <button onclick="addToCart('Ristretto (Small)', 90)">Add Small</button>
+                <button onclick="addToCart('Ristretto (Medium)', 110)">Add Medium</button>
+                <button onclick="addToCart('Ristretto (Large)', 130)">Add Large</button>
+            </div>
+
+            <div class="menu-card">
+                <h4>Long Black</h4>
+                <img src="https://www.nescafe.com/sites/default/files/2024-09/Nes_ConEco3.0_B2_Article25-WhatIsLongBlackCoffee_Image%206-1066%20%C3%97%20970.jpg"
+                    alt="Long Black">
+                <p>Double espresso over hot water.</p>
+                <p class="weight">180ml</p>
+                <p class="price">Small: ₹100 | Medium: ₹120 | Large: ₹140</p>
+                <button onclick="addToCart('Long Black (Small)', 100)">Add Small</button>
+                <button onclick="addToCart('Long Black (Medium)', 120)">Add Medium</button>
+                <button onclick="addToCart('Long Black (Large)', 140)">Add Large</button>
+            </div>
+        </div>
+
+        <!-- Pastries Section -->
+        <h2>🥐 Pastries & Baked Goods</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <h4>Croissants</h4>
+                <img src="https://sarahsvegankitchen.com/wp-content/uploads/2024/05/Vegan-Croissants-1.jpg"
+                    alt="Croissants">
+                <p>Flaky, buttery pastries.</p>
+                <p class="weight">50g</p>
+                <p class="price">Small: ₹60 | Medium: ₹90 | Large: ₹120</p>
+                <button onclick="addToCart('Croissant (Small)', 60)">Add Small</button>
+                <button onclick="addToCart('Croissant (Medium)', 90)">Add Medium</button>
+                <button onclick="addToCart('Croissant (Large)', 120)">Add Large</button>
+            </div>
+
+            <div class="menu-card">
+                <h4>Muffins</h4>
+                <img src="https://www.piesandtacos.com/wp-content/uploads/2023/02/double-chocolate-muffins-3-scaled.jpg"
+                    alt="Muffins">
+                <p>Sweet & savory muffins.</p>
+                <p class="weight">40g</p>
+                <p class="price">Small: ₹50 | Medium: ₹80 | Large: ₹110</p>
+                <button onclick="addToCart('Muffin (Small)', 50)">Add Small</button>
+                <button onclick="addToCart('Muffin (Medium)', 80)">Add Medium</button>
+                <button onclick="addToCart('Muffin (Large)', 110)">Add Large</button>
+            </div>
+
+            <div class="menu-card">
+                <h4>Bagels</h4>
+                <img src="https://www.piesandtacos.com/wp-content/uploads/2025/01/Bagels-4-scaled.jpg" alt="Bagels">
+                <p>Chewy bread rings.</p>
+                <p class="weight">60g</p>
+                <p class="price">Small: ₹40 | Medium: ₹70 | Large: ₹100</p>
+                <button onclick="addToCart('Bagel (Small)', 40)">Add Small</button>
+                <button onclick="addToCart('Bagel (Medium)', 70)">Add Medium</button>
+                <button onclick="addToCart('Bagel (Large)', 100)">Add Large</button>
+            </div>
+        </div>
+
+        <!-- Savory Snacks Section -->
+        <h2>🥪 Savory Snacks</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <h4>Sandwiches & Wraps</h4>
+                <img src="https://www.culinaryspecialties.net/wp-content/uploads/2021/06/The-Perfect-Sandwiches-and-Wraps-for-Your-Country-Club-1-1.jpg"
+                    alt="Sandwiches & Wraps">
+                <p>Light, refreshing snack.</p>
+                <p class="weight">150g</p>
+                <p class="price">Small: ₹80 | Medium: ₹100 | Large: ₹120</p>
+                <button onclick="addToCart('Sandwich (Small)', 80)">Add Small</button>
+                <button onclick="addToCart('Sandwich (Medium)', 100)">Add Medium</button>
+                <button onclick="addToCart('Sandwich (Large)', 120)">Add Large</button>
+            </div>
+            <div class="menu-card">
+                <h4>Panini</h4>
+                <img src="https://grilledcheesesocial.com/wp-content/uploads/2024/09/panini-recipe-thumbnail.jpg"
+                    alt="Panini">
+                <p>Pressed sandwich with fillings.</p>
+                <p class="weight">200g</p>
+                <p class="price">Small: ₹90 | Medium: ₹110 | Large: ₹130</p>
+                <button onclick="addToCart('Panini (Small)', 90)">Add Small</button>
+                <button onclick="addToCart('Panini (Medium)', 110)">Add Medium</button>
+                <button onclick="addToCart('Panini (Large)', 130)">Add Large</button>
+            </div>
+            <div class="menu-card">
+                <h4>Avocado Toast</h4>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc9AIvAc6dkD5GTVhVASi91F4Jc4n7AbOFhw&s"
+                    alt="Avocado Toasr">
+                <p>Toast topped with avocado and seasonings.</p>
+                <p class="weight">100g</p>
+                <p class="price">Small: ₹70 | Medium: ₹90 | Large: ₹110</p>
+                <button onclick="addToCart('Avocado Toast (Small)', 70)">Add Small</button>
+                <button onclick="addToCart('Avocado Toast (Medium)', 90)">Add Medium</button>
+                <button onclick="addToCart('Avocado Toast (Large)', 110)">Add Large</button>
+            </div>
+        </div>
+
+        <!-- Desserts Section -->
+        <h2>🍰 Desserts & Sweet Treats</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <h4>Cookies & Cakes</h4>
+                <img src="https://hips.hearstapps.com/hmg-prod/images/cookie-cake-index-66688a6b3d9dd.jpg?crop=0.502xw:1.00xh;0.0673xw,0&resize=1200:*"
+                    alt="Cookies & Cakes">
+                <p>Perfect for coffee pairing.</p>
+                <p class="weight">50g</p>
+                <p class="price">Small: ₹60 | Medium: ₹80 | Large: ₹100</p>
+                <button onclick="addToCart('Cookies & Cakes (Small)', 60)">Add Small</button>
+                <button onclick="addToCart('Cookies & Cakes (Medium)', 80)">Add Medium</button>
+                <button onclick="addToCart('Cookies & Cakes (Large)', 100)">Add Large</button>
+            </div>
+            <div class="menu-card">
+                <h4>Donuts</h4>
+                <img src="https://cambreabakes.com/wp-content/uploads/2023/02/chocolate-donuts-featured.jpg"
+                    alt="Donuts">
+                <p>Classic sweet treats.</p>
+                <p class="weight">50g</p>
+                <p class="price">Small: ₹50 | Medium: ₹70 | Large: ₹90</p>
+                <button onclick="addToCart('Donut (Small)', 50)">Add Small</button>
+                <button onclick="addToCart('Donut (Medium)', 70)">Add Medium</button>
+                <button onclick="addToCart('Donut (Large)', 90)">Add Large</button>
+            </div>
+            <div class="menu-card">
+                <h4>Ice Cream & Sundaes</h4>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTf7UXHsjiO6aoa-u3LmxCZmuvAsb3volsLeA&s"
+                    alt="Ice Cream & Sundaes">
+                <p>Served with espresso or toppings.</p>
+                <p class="weight">100g</p>
+                <p class="price">Small: ₹90 | Medium: ₹120 | Large: ₹150</p>
+                <button onclick="addToCart('Ice Cream (Small)', 90)">Add Small</button>
+                <button onclick="addToCart('Ice Cream (Medium)', 120)">Add Medium</button>
+                <button onclick="addToCart('Ice Cream (Large)', 150)">Add Large</button>
+            </div>
+        </div>
+
+        <!-- Healthy Options Section -->
+        <h2>🥗 Healthy & Grab-and-Go</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <h4>Fresh Fruits & Berries</h4>
+                <img src="https://www.tasteofhome.com/wp-content/uploads/2017/10/Mixed-Fruit-with-Lemon-Basil-Dressing_EXPS_CWAM18_40989_C12_13_7b-1.jpg?w=700"
+                    alt="Fresh Fruits & Berries">
+                <p>Healthy snack option.</p>
+                <p class="weight">100g</p>
+                <p class="price">Small: ₹40 | Medium: ₹60 | Large: ₹80</p>
+                <button onclick="addToCart('Fruits & Berries (Small)', 40)">Add Small</button>
+                <button onclick="addToCart('Fruits & Berries (Medium)', 60)">Add Medium</button>
+                <button onclick="addToCart('Fruits & Berries (Large)', 80)">Add Large</button>
+            </div>
+
+            <div class="menu-card">
+                <h4>Yogurt</h4>
+                <img src="https://www.allrecipes.com/thmb/bRg6T06M92G2smbIuaiGsVc4U2s=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/1028395-authentic-homemade-yogurt-MTRmenian-4x3-1-0c66078e9bd64cada5606bf2d85db601.jpg"
+                    alt="Yogurt">
+                <p>Low-fat and convenient.</p>
+                <p class="weight">100g</p>
+                <p class="price">Small: ₹30 | Medium: ₹50 | Large: ₹70</p>
+                <button onclick="addToCart('Yogurt (Small)', 30)">Add Small</button>
+                <button onclick="addToCart('Yogurt (Medium)', 50)">Add Medium</button>
+                <button onclick="addToCart('Yogurt (Large)', 70)">Add Large</button>
+            </div>
+
+            <div class="menu-card">
+                <h4>Hard-Boiled Eggs</h4>
+                <img src="https://www.allrecipes.com/thmb/5Kk8o5kGw3GPGmNzi6XBTn7MDMM=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/277952-Air-Fryer-Hard-Boiled-Eggs-ddmfs-4x3-065-1-165548672bc44827b7a2758ae3717a77.jpg"
+                    alt="Hard-Boiled Eggs">
+                <p>Protein-rich, quick snack.</p>
+                <p class="weight">50g</p>
+                <p class="price">Small: ₹20 | Medium: ₹30 | Large: ₹40</p>
+                <button onclick="addToCart('Hard-Boiled Eggs (Small)', 20)">Add Small</button>
+                <button onclick="addToCart('Hard-Boiled Eggs (Medium)', 30)">Add Medium</button>
+                <button onclick="addToCart('Hard-Boiled Eggs (Large)', 40)">Add Large</button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Cart Notification -->
+    <div id="cart-response"
+        style="position: fixed; top: 20px; right: 20px; 
+                                        background: #c78b5f; color: white; padding: 10px 15px; border-radius: 5px; display: none;">
+    </div>
+
+    <!-- JavaScript for cart functionality -->
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const cartCount = document.getElementById('cart-count');
+
+        function addToCart(item, price) {
+            cart.push({ item, price });
+            localStorage.setItem("cart", JSON.stringify(cart));
+            cartCount.textContent = cart.length;
+
+            const response = document.getElementById('cart-response');
+            response.textContent = `${item} added to cart ✅`;
+            response.style.display = 'block';
+            setTimeout(() => { response.style.display = 'none'; }, 2000);
+        }
+
+        // Update cart count on page load
+        cartCount.textContent = cart.length;
+    </script>
+
+    <footer>
+        <p>© 2025 Café Bliss | Made with ❤️</p>
+    </footer>
+</body>
+
+</html>

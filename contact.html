@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Café Bliss</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <img src="https://images.pexels.com/photos/18548525/pexels-photo-18548525.jpeg" alt="Café Bliss Logo"
+            class="logo">
+        <h1>Café Bliss</h1>
+        <p class="motto">Brewing Happiness, One Cup at a Time.</p>
+        <nav>
+            <a href="index.html">Home</a>
+
+            <a href="menu.html">Menu</a>
+            <a href="contact.html" class="active">Contact</a>
+            <a href="gallery.html">Our Gallery</a>
+            <a href="about.html">About</a>
+            <a href="cart.html">Cart 🛒 <span id="cart-count">0</span></a>
+            <a href="checkout.html">Checkout</a>
+
+        </nav>
+    </header>
+
+    <!-- Contact Form -->
+    <section class="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-box">
+            <h2>We’d love to hear from you!</h2>
+            <form id="contact-form">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+            <p id="form-response"></p>
+        </div>
+    </section>
+
+
+
+    <!-- Location & Contact -->
+    <section class="location-contact">
+        <div class="location-hours">
+            <h2>📍 Location & Hours</h2>
+            <p>123 Coffee Street, Brewtown, India</p>
+            <p>Mon - Fri: 8:00 AM - 8:00 PM</p>
+            <p>Sat - Sun: 9:00 AM - 6:00 PM</p>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.5973276490623!2d76.2769054142051!3d10.850516192272486!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8590b89e45a45%3A0x0!2zMTDCsDUxJzQ1LjMiTiA3NsKwMTYnMTQuMiJF!5e0!3m2!1sen!2sin!4v1695200000000!5m2!1sen!2sin"
+                width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <div class="contact-details">
+            <h2>📞 Get in Touch</h2>
+            <p>Phone: +91 98765 43210</p>
+            <p>Email: info@cafebliss.com</p>
+        </div>
+    </section>
+
+    <!-- Social Media -->
+    <section class="social-media">
+        <h2>Connect with Us</h2>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.twitter.com/" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+        </div>
+    </section>
+
+    <section class="subscribe">
+        <h2>Get Coffee Updates ☕</h2>
+        <input type="email" placeholder="Enter your email" />
+        <button>Subscribe</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Café Bliss | Made with ❤️</p>
+    </footer>
+
+    <!-- JS for form response -->
+    <script>
+        const form = document.getElementById("contact-form");
+        const response = document.getElementById("form-response");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("name").value;
+            response.textContent = `Thank you, ${name}! We received your message.`;
+            form.reset();
+        });
+    </script>
+</body>
+
+</html>
